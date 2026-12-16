@@ -7,8 +7,8 @@ Docker Compose stack for running Paperless-ngx with optional local AI capabiliti
 1. **Clone and configure**
 
    ```bash
-   git clone https://github.com/timothystewart6/paperless-stack.git
-   cd paperless-stack
+   git clone https://github.com/draiso/paperless-ngx.git
+   cd paperless-ngx
    ```
 
 2. **Edit environment files**
@@ -24,6 +24,9 @@ Docker Compose stack for running Paperless-ngx with optional local AI capabiliti
    docker compose up -d
    ```
 
+   This configuration uses the AMD ROCm Ollama image and passes `/dev/kfd` and `/dev/dri`
+   through to the container.
+
 4. **Create admin account**
 
    Open <http://localhost:8000> and create your Paperless admin account.
@@ -34,7 +37,7 @@ Docker Compose stack for running Paperless-ngx with optional local AI capabiliti
    - Open Open WebUI at <http://localhost:3001> and pull models:
      - `llama3.2:3b` (lightweight, for metadata suggestions and document reasoning)
      - `minicpm-v:8b` (vision model, for improved OCR)
-     - These should match the models listed in  `./paperless-ai/.env` and `./paperless-gpt/.env
+     - These should match the models listed in `./paperless-ai/.env` and `./paperless-gpt/.env`
    - In Paperless, go to Profile → API Tokens → Generate
    - Copy the token and add it to `./paperless-ai/.env` and `./paperless-gpt/.env`
    - Update `./paperless-ai/.env` with Paperless username

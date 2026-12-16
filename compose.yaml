@@ -75,21 +75,19 @@ services:
 
   # ollama service for local LLMs
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:rocm
     container_name: ollama
     env_file:
       - ./ollama/.env
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - video
     volumes:
       - ./ollama/data/:/root/.ollama
       - ./ollama/models:/ollama-models
     restart: unless-stopped
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
 
   # paperless-ai service
   paperless-ai:
